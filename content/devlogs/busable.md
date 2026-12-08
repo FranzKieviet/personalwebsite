@@ -88,3 +88,26 @@ Pick a bus number and it shows interesting places along that route, with where t
 ## Reflections
 
 Overall, this was super fun to build! Next time, I want to slow down more at the start and really think through how everything will work. I had a general idea going in, but once I started building, I realized parts of it would be too expensive and had to figure out new solutions along the way.
+
+## Dev Log, 12/7/2026: Cleaning Up Environments
+
+### Why
+
+I originally copied a setup I'd seen where each branch got its own set of resources, labeled by letter. As I built Busable, I realized I'd only ever have one dev branch at a time, so that setup added complexity for nothing. A coworker who builds projects in his free time told me he separates environments by AWS region instead.
+
+### What I Changed
+
+1. **Environments split by region:** Dev now lives in us-east and production in us-west.
+2. **Region-based naming in Terraform:** Resources are named by region instead of by stack letter, which cleaned up the code and will make it easier for me to keep AWS clean.
+
+### Tradeoff
+
+I can only have one dev environment, but this is ok!
+
+### Result
+
+Deployed both environments from the new config and confirmed the site and API still work in each.
+
+### Next
+
+Add the health check and alerts.
