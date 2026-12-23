@@ -57,36 +57,58 @@ export default function Hero() {
 
     return (
         <Container maxWidth="md" sx={{ py: 2 }}>
-            <Typography variant="h2">
-                Hi! I'm Franz 👋
-            </Typography>
+            {/* Headshot beside the greeting; stacks above it on small screens */}
+            <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={{ xs: 2, sm: 4 }}
+                sx={{ alignItems: "center" }}
+            >
+                <Box
+                    component="img"
+                    src="/headshot.jpg"
+                    alt="Franz Kieviet"
+                    sx={{
+                        width: { xs: 190, sm: 240 },
+                        height: { xs: 190, sm: 240 },
+                        borderRadius: "50%",
+                        objectFit: "cover",
+                        flexShrink: 0,
+                    }}
+                />
 
-            <Typography variant="h5">
-                I am a 
-                <span className="blueText"> {text}</span>
-                <span className="cursor">|</span>
-            </Typography>
+                <Box>
+                    <Typography variant="h2">
+                        Hi! I'm Franz 👋
+                    </Typography>
 
-            <Typography variant="h6" sx={{ mt: 2 }}>
-                Software Engineer, EECS from UC Berkeley
-            </Typography>
+                    <Typography variant="h5">
+                        I am a
+                        <span className="blueText"> {text}</span>
+                        <span className="cursor">|</span>
+                    </Typography>
 
-            {/* We add a box to center the entire button group */}
-            <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-                {/* Stack to handle the layout between the buttons */}
-                <Stack direction="row" spacing={3}>
-                    <IconButton href="https://franzkieviet.com/resume" target="_blank" size="medium" sx={buttonHoverStyle}>
-                        <ArticleIcon fontSize="large"/>
-                    </IconButton>
-                    <IconButton href="https://github.com/franzkieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
-                        <GitHubIcon fontSize="large"/>
-                    </IconButton>
-                    <IconButton href="https://linkedin.com/in/franz-kieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
-                        <LinkedInIcon fontSize="large"/>
-                    </IconButton>
-                </Stack>
-            </Box>
-            
+                    <Typography variant="h6" sx={{ mt: 2 }}>
+                        Software Engineer, EECS from UC Berkeley
+                    </Typography>
+
+                    {/* Button group, centered under the text column */}
+                    <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
+                        {/* Stack to handle the layout between the buttons */}
+                        <Stack direction="row" spacing={3}>
+                            <IconButton href="https://franzkieviet.com/resume" target="_blank" size="medium" sx={buttonHoverStyle}>
+                                <ArticleIcon fontSize="large"/>
+                            </IconButton>
+                            <IconButton href="https://github.com/franzkieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
+                                <GitHubIcon fontSize="large"/>
+                            </IconButton>
+                            <IconButton href="https://linkedin.com/in/franz-kieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
+                                <LinkedInIcon fontSize="large"/>
+                            </IconButton>
+                        </Stack>
+                    </Box>
+                </Box>
+            </Stack>
+
         </Container>
 
 
