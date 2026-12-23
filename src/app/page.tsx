@@ -4,6 +4,7 @@ import { Container, Box } from "@mui/material";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import BartTrain from "@/components/BartTrain";
 import Projects from "@/components/Projects";
 
 export default function Home() {
@@ -19,6 +20,8 @@ export default function Home() {
       <Container maxWidth="md" sx={{ mt: 10, textAlign: "center" }}>
         <Hero />
       </Container>
+
+      <BartTrain />
 
       <About />
 

@@ -1,0 +1,98 @@
+.track {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.train {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  transform: translateX(-100%);
+  will-change: transform;
+}
+
+/* One trip per mount; the component swaps in the next train when it ends */
+.rideRight {
+  animation: ride-right 14s linear 1 both;
+}
+
+.rideLeft {
+  animation: ride-left 14s linear 1 both;
+}
+
+/* Pause the train when hovered so people can take a look */
+.track:hover .train {
+  animation-play-state: paused;
+}
+
+.cars {
+  display: block;
+  animation: rumble 0.35s ease-in-out infinite alternate;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  /* Thin steel rail with small ties underneath, tinted to the site's blue-gray */
+  background:
+    linear-gradient(#6f7c86, #6f7c86) top / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(56, 85, 98, 0.35) 0 2px, transparent 2px 9px) bottom / 100% 2.5px no-repeat;
+  /* Fade out at the screen edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Cross the screen in 75% of the trip, then wait offscreen before the next train */
+@keyframes ride-right {
+  0% {
+    transform: translateX(-100%);
+  }
+  75% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes ride-left {
+  0% {
+    transform: translateX(100vw);
+  }
+  75% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rumble {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+/* Respect reduced-motion: park the train in the station instead */
+@media (prefers-reduced-motion: reduce) {
+  .train,
+  .rideRight,
+  .rideLeft {
+    animation: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .cars {
+    animation: none;
+  }
+}
