@@ -13,7 +13,16 @@ const buttonHoverStyle = {
   },
 };
 
-const WORDS = ["software engineer", "public transportation enthusiast", "UC Berkeley graduate", "problem solver", "lifelong learner", "team player" ]
+// Cycled in order. Each starts with a consonant sound so "I am a ___" reads correctly.
+const WORDS = [
+    "full-stack software engineer",
+    "backend & cloud engineer",
+    "computer vision enthusiast",
+    "product-minded builder",
+    "UC Berkeley EECS grad",
+    "Python developer",
+    "public transportation enthusiast",
+]
 
 export default function Hero() {
 
@@ -44,8 +53,8 @@ export default function Hero() {
             //Completely deleted, start typing again:
             if (index - 1 === 0) {
                 setTimeout(() => setDeleting(false), 250);
-                //Select a new word for the list of words:
-                const newWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+                //Move on to the next word in the list (wraps around):
+                const newWord = WORDS[(WORDS.indexOf(word) + 1) % WORDS.length];
                 setWord(newWord);
             }
         }
@@ -77,18 +86,41 @@ export default function Hero() {
                 />
 
                 <Box>
-                    <Typography variant="h2">
-                        Hi! I'm Franz 👋
+                    <Typography
+                        variant="h2"
+                        component="h1"
+                        sx={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.1 }}
+                    >
+                        Franz Kieviet
                     </Typography>
+
+                    {/* Thin stripe in BART line colors: a quiet nod to the site's theme. */}
+                    <Box
+                        aria-hidden
+                        sx={{
+                            display: "flex",
+                            width: 140,
+                            height: 6,
+                            mx: "auto",
+                            mt: 1.5,
+                            mb: 1.5,
+                            borderRadius: 3,
+                            overflow: "hidden",
+                        }}
+                    >
+                        {["#FFE600", "#ED1C24", "#0099D8", "#FAA61A", "#4DB848"].map((c) => (
+                            <Box key={c} sx={{ flex: 1, backgroundColor: c }} />
+                        ))}
+                    </Box>
 
                     <Typography variant="h5">
                         I am a
                         <span className="blueText"> {text}</span>
-                        <span className="cursor">|</span>
+                        <span className="cursor" style={{ color: "var(--website-blue-dark)" }}>|</span>
                     </Typography>
 
                     <Typography variant="h6" sx={{ mt: 2 }}>
-                        Software Engineer, EECS from UC Berkeley
+                        Software Engineer II at Pacific Life · UC Berkeley EECS
                     </Typography>
 
                     {/* Button group, centered under the text column */}

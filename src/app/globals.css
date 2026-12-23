@@ -1,6 +1,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --website-blue: #0099D8;
+  /* Deep navy for text that sits on the light-blue gradient (readable contrast) */
+  --website-blue-dark: #00467A;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,7 +58,7 @@ a {
 }
 
 .blueText {
-  color: var(--website-blue);
+  color: var(--website-blue-dark);
   font-family: "Univers", sans-serif;
   font-weight: bold;
 }
