@@ -12,7 +12,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const log = getDevLog((await params).slug);
-    return log ? { title: `${log.title} Dev Log | Franz Kieviet`, description: log.summary } : {};
+    if (!log) return {};
+    const title = `${log.title} Dev Log | Franz Kieviet`;
+    // Link previews use the dev log's cover image, or the site-wide preview image if it has none
+    const images = [log.coverImage ?? "/opengraph-image.png"];
+    return {
+        title,
+        description: log.summary,
+        openGraph: { type: "article", url: `/devlog/${log.slug}`, title, description: log.summary, images },
+        twitter: { card: "summary_large_image", title, description: log.summary, images },
+    };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

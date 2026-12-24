@@ -5,10 +5,27 @@ import ThemeRegistry from "@/components/ThemeRegistry";
 import { DAY_NIGHT_INIT_SCRIPT } from "@/lib/dayNightConfig";
 
 // Browser tab title and the text shown in search results / link previews
+const SITE_DESCRIPTION =
+  "Franz Kieviet: full-stack software engineer at Pacific Life and UC Berkeley EECS grad. Projects, skills, and dev logs.";
+
+// The preview image comes from src/app/opengraph-image.png (built by scripts/generate-og-image.mjs)
 export const metadata: Metadata = {
+  metadataBase: new URL("https://franzkieviet.com"),
   title: "Franz Kieviet",
-  description:
-    "Franz Kieviet: full-stack software engineer at Pacific Life and UC Berkeley EECS grad. Projects, skills, and dev logs.",
+  description: SITE_DESCRIPTION,
+  // Link preview card on LinkedIn, Slack, iMessage, etc.
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Franz Kieviet",
+    title: "Franz Kieviet | Software Engineer",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Franz Kieviet | Software Engineer",
+    description: SITE_DESCRIPTION,
+  },
 };
 
 const geist = Geist({
