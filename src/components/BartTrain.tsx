@@ -7,11 +7,10 @@ import { useTrains } from "./TrainDispatcher";
 /*
  * The train that crosses the bottom of the screen. Which train, and when, is decided by
  * TrainDispatcher: after it leaves the screen, the same train can pull into the About scene.
- * Each source SVG is a 4-car train; we slice it into a leading cab, a middle car (repeated)
- * and a trailing cab to make 6 cars.
+ * Trains with `cars` data (the BART 4-car SVGs) are sliced into a leading cab, a middle car
+ * (repeated) and a trailing cab to make 6 cars; other trains are shown at their natural length.
  */
 
-const SRC_HEIGHT = 120;
 const MIDDLE_CARS = 4; // 2 cabs + 4 middle cars = 6 cars
 const DISPLAY_HEIGHT = 28; // px on screen
 
@@ -21,21 +20,32 @@ export default function BartTrain() {
 
     const { trip, phase, bottomDone } = trains;
     const type = TRAIN_TYPES[trip.typeIndex];
+    const [minX, minY, srcWidth, srcHeight] = type.viewBox;
 
-    const slices: Slice[] = [type.cabLeft, ...Array(MIDDLE_CARS).fill(type.middle), type.cabRight];
-    const totalWidth = slices.reduce((sum, [, w]) => sum + w, 0);
-    const displayWidth = Math.round((totalWidth / SRC_HEIGHT) * DISPLAY_HEIGHT);
-
-    let offset = 0;
-    const pieces = slices.map(([start, width], i) => {
-        const piece = (
-            <svg key={i} x={offset} y={0} width={width} height={SRC_HEIGHT} viewBox={`${start} 0 ${width} ${SRC_HEIGHT}`}>
-                <image href={trip.href} x={type.viewBox[0]} y={0} width={type.viewBox[1]} height={SRC_HEIGHT} />
-            </svg>
-        );
-        offset += width;
-        return piece;
-    });
+    let viewBox: string;
+    let totalWidth: number;
+    let pieces;
+    if (type.cars) {
+        const { cabLeft, middle, cabRight } = type.cars;
+        const slices: Slice[] = [cabLeft, ...Array(MIDDLE_CARS).fill(middle), cabRight];
+        totalWidth = slices.reduce((sum, [, w]) => sum + w, 0);
+        viewBox = `0 ${minY} ${totalWidth} ${srcHeight}`;
+        let offset = 0;
+        pieces = slices.map(([start, width], i) => {
+            const piece = (
+                <svg key={i} x={offset} y={minY} width={width} height={srcHeight} viewBox={`${start} ${minY} ${width} ${srcHeight}`}>
+                    <image href={trip.href} x={minX} y={minY} width={srcWidth} height={srcHeight} />
+                </svg>
+            );
+            offset += width;
+            return piece;
+        });
+    } else {
+        totalWidth = srcWidth;
+        viewBox = `${minX} ${minY} ${srcWidth} ${srcHeight}`;
+        pieces = <image href={trip.href} x={minX} y={minY} width={srcWidth} height={srcHeight} />;
+    }
+    const displayWidth = Math.round((totalWidth / srcHeight) * DISPLAY_HEIGHT);
 
     return (
         <div className={styles.track} aria-hidden="true">
@@ -54,7 +64,7 @@ export default function BartTrain() {
                         className={styles.cars}
                         width={displayWidth}
                         height={DISPLAY_HEIGHT}
-                        viewBox={`0 0 ${totalWidth} ${SRC_HEIGHT}`}
+                        viewBox={viewBox}
                     >
                         {pieces}
                     </svg>

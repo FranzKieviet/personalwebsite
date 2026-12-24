@@ -209,7 +209,6 @@
   .catSleep {
     height: 40px;
     left: 5cqw;
-  }
-}
+  }}
 
 /* Reduced motion is handled in AboutScene.tsx: it renders a .parked train instead of animating one. */
