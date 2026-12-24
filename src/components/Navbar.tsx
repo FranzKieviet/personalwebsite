@@ -111,7 +111,8 @@ export default function Navbar() {
               Resume
               <CatPeek pose="tail" side="center" direction="down" />
             </Button>
-            <Button className={catHost} sx={contactButtonStyle} component="a" href="/#contact">
+            {/* "#contact" (not "/#contact"): every page now ends with the contact footer */}
+            <Button className={catHost} sx={contactButtonStyle} component="a" href="#contact">
               Contact
               <CatPeek pose="paw" side="center" direction="down" />
             </Button>

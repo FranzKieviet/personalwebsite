@@ -11,7 +11,8 @@ const bartBlue = "#0099D8";
 type Project = {
     name: string;
     summary: string;
-    githubUrl: string;
+    // One or more repos; with several, each button is labelled ("GitHub: UI", "GitHub: API")
+    github: { label: string; url: string }[];
     // Optional until the project has them
     liveUrl?: string;
     imageUrl?: string;
@@ -22,7 +23,10 @@ const projects: Project[] = [
     {
         name: "Busable",
         summary: "Build an application to find interesting places that are accessible by bus near you!",
-        githubUrl: "https://github.com/FranzKieviet/busable",
+        github: [
+            { label: "API", url: "https://github.com/FranzKieviet/busable" },
+            { label: "UI", url: "https://github.com/FranzKieviet/busable-ui" },
+        ],
         liveUrl: "https://franzkieviet.com/busable",
         imageUrl: "/devlogs/busable/cover.png",
         devLogUrl: "/devlog/busable",
@@ -127,16 +131,20 @@ export default function Projects() {
                                             Live Site
                                         </Button>
                                     )}
-                                    <Button
-                                        sx={linkButton}
-                                        startIcon={<GitHubIcon />}
-                                        component="a"
-                                        href={project.githubUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        GitHub
-                                    </Button>
+                                    {project.github.map((g) => (
+                                        <Button
+                                            key={g.url}
+                                            sx={linkButton}
+                                            startIcon={<GitHubIcon />}
+                                            component="a"
+                                            href={g.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {/* One repo: "GitHub"; several: "GitHub: UI", "GitHub: API" */}
+                                            {project.github.length > 1 ? `GitHub: ${g.label}` : "GitHub"}
+                                        </Button>
+                                    ))}
                                     {project.devLogUrl ? (
                                         <Button
                                             sx={linkButton}
