@@ -80,7 +80,7 @@ const linkButton = {
 
 export default function Projects() {
     return (
-        <Box id="projects" sx={{ width: "100%", py: 1 }}>
+        <Box id="projects" sx={{ width: "100%", bgcolor: "var(--section-projects)", pt: 1, pb: 2 }}>
             <Container maxWidth="md" sx={{ borderRadius: 2, p: 3 }}>
                 <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800' }}>
                     <span className="sectionTitleUnderline">Projects:</span>

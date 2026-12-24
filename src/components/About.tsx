@@ -137,7 +137,7 @@ const skillChip = {
 
 export default function About() {
     return (
-        <Box id="about" sx={{ width: "100%", bgcolor: "var(--band)", py: 4 }}>
+        <Box id="about" sx={{ width: "100%", bgcolor: "var(--section-about)", py: 4 }}>
             <Container maxWidth="md" sx={{ p: 3 }}>
                 <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 3 }}>
                     <span className="sectionTitleUnderline">About Me:</span>

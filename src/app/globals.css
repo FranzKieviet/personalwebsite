@@ -21,6 +21,12 @@
   --band: #c2e7f6;
   --chip-bg: #eef8fd;
   --chip-border: #cfeaf7;
+  /* Solid section backgrounds below the intro (landscape dividers blend into these) */
+  --section-about: var(--band);
+  --section-experience: #eef3ee;
+  --section-projects: #dcebf3;
+  --footer-bg: #385562;
+  --footer-text: #e6eef3;
 }
 
 /* Site palette, night */
@@ -42,6 +48,10 @@
   --band: #13283c;
   --chip-bg: #1d3347;
   --chip-border: #2a4a63;
+  --section-experience: #141f2e;
+  --section-projects: #1b2a3d;
+  --footer-bg: #0b1420;
+  --footer-text: #b6c4cf;
   color-scheme: dark;
 }
 

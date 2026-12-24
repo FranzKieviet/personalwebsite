@@ -8,6 +8,8 @@ import Experience from "@/components/Experience";
 import BartTrain from "@/components/BartTrain";
 import Projects from "@/components/Projects";
 import TrainDispatcher from "@/components/TrainDispatcher";
+import SectionDivider from "@/components/SectionDivider";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -18,22 +20,28 @@ export default function Home() {
         minHeight: "100vh",
         background: "var(--page-bg)",
         color: "var(--text)",
-        // Room at the bottom so the fixed train track never covers the end of the page
-        pb: "44px",
       }}
     >
       <Navbar />
 
-      {/* mb keeps the gap the train track used to take up between the intro and About */}
-      <Container maxWidth="md" sx={{ mt: 10, mb: 7.5, textAlign: "center" }}>
+      <Container maxWidth="md" sx={{ mt: 10, mb: 2, textAlign: "center" }}>
         <Hero />
       </Container>
 
+      {/* Landscape dividers: the sky matches the section above, the front hill the section below */}
+      <SectionDivider scene="hills" from="transparent" to="var(--section-about)" />
+
       <About />
+
+      <SectionDivider scene="redwoods" from="var(--section-about)" to="var(--section-experience)" />
 
       <Experience />
 
+      <SectionDivider scene="coast" from="var(--section-experience)" to="var(--section-projects)" />
+
       <Projects />
+
+      <Footer from="var(--section-projects)" />
 
       {/* Fixed to the bottom of the screen (see BartTrain.module.css) */}
       <BartTrain />

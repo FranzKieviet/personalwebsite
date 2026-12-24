@@ -1,0 +1,55 @@
+/*
+ * Landscape divider between two sections. Artwork lives in public/sections-dividers/.
+ * The sky shows the colour of the section above (--from, set inline); a final "front hill"
+ * is filled with the colour of the section below (--next), so the landscape blends into it.
+ */
+
+.divider {
+  position: relative;
+  height: clamp(110px, 16vw, 200px);
+  background-position: bottom center;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  background: var(--next);
+  -webkit-mask: url("/sections-dividers/front-hill.svg") bottom center / auto 100% repeat-x;
+  mask: url("/sections-dividers/front-hill.svg") bottom center / auto 100% repeat-x;
+}
+
+.hills {
+  background-image: url("/sections-dividers/divider-hills.svg");
+}
+
+.redwoods {
+  background-image: url("/sections-dividers/divider-redwoods.svg");
+}
+
+.coast {
+  background-image: url("/sections-dividers/divider-coast.svg");
+}
+
+.city {
+  background-image: url("/sections-dividers/divider-city.svg");
+}
+
+:global(:root[data-theme="night"]) .city {
+  background-image: url("/sections-dividers/divider-city-night.svg");
+}
+
+/* Night versions follow the site-wide day/night mode */
+:global(:root[data-theme="night"]) .hills {
+  background-image: url("/sections-dividers/divider-hills-night.svg");
+}
+
+:global(:root[data-theme="night"]) .redwoods {
+  background-image: url("/sections-dividers/divider-redwoods-night.svg");
+}
+
+:global(:root[data-theme="night"]) .coast {
+  background-image: url("/sections-dividers/divider-coast-night.svg");
+}
