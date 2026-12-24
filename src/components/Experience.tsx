@@ -188,7 +188,24 @@ export default function Experience() {
 
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
                     {jobs.map((job) => (
-                        <Box key={job.company} sx={card}>
+                        <Box key={job.company} sx={{ ...card, position: "relative" }}>
+                            {/* The cat loafs on top of the current job's card (any role dated "Present") */}
+                            {job.roles.some((r) => /present/i.test(r.dates)) && (
+                                <Box
+                                    component="img"
+                                    src="/cat-poses/cat-loaf.svg"
+                                    alt=""
+                                    aria-hidden
+                                    sx={{
+                                        position: "absolute",
+                                        right: { xs: 20, md: 36 },
+                                        bottom: "calc(100% - 4px)", // tucked slightly into the edge so it sits on it
+                                        height: { xs: 40, md: 48 },
+                                        width: "auto",
+                                        pointerEvents: "none",
+                                    }}
+                                />
+                            )}
                             {/* Header: logo, company, location */}
                             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                                 <CompanyLogo src={job.logo} name={job.company} />

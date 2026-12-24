@@ -17,6 +17,8 @@ type Project = {
     liveUrl?: string;
     imageUrl?: string;
     devLogUrl?: string;
+    // Shows the walking cat and a "Coming soon" badge instead of an image
+    comingSoon?: boolean;
 };
 
 const projects: Project[] = [
@@ -31,7 +33,21 @@ const projects: Project[] = [
         imageUrl: "/devlogs/busable/cover.png",
         devLogUrl: "/devlog/busable",
     },
+    {
+        name: "Photo Highlight Project",
+        summary: "A new project in the works. Details are coming soon!",
+        // Placeholder links: these pages don't exist yet, so they all land on the 404 page.
+        // Swap in the real URLs when the project launches (and drop comingSoon).
+        github: [{ label: "GitHub", url: "/photo-highlight/github" }],
+        liveUrl: "/photo-highlight",
+        devLogUrl: "/devlog/photo-highlight",
+        comingSoon: true,
+    },
 ];
+
+// External links open in a new tab; links within the site (like the placeholders) open in place
+const linkTarget = (url: string) =>
+    /^https?:\/\//.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 // Which cat part pops out of each project card on hover (cycled)
 const PROJECT_CAT_POSES: CatPose[] = ["head", "paw", "tail"];
@@ -102,7 +118,28 @@ export default function Projects() {
                         <Box key={project.name} className={catHost} sx={projectWrapper}>
                         <CatPeek pose={PROJECT_CAT_POSES[i % PROJECT_CAT_POSES.length]} side="right" />
                         <Box sx={projectCard}>
-                            {project.imageUrl ? (
+                            {project.comingSoon ? (
+                                <Box sx={{ ...imagePlaceholder, position: "relative", alignItems: "flex-end", pb: 3 }}>
+                                    <Box
+                                        sx={{
+                                            position: "absolute",
+                                            top: 14,
+                                            left: 14,
+                                            px: 1.25,
+                                            py: 0.4,
+                                            borderRadius: 999,
+                                            bgcolor: bartBlue,
+                                            color: "white",
+                                            fontWeight: 700,
+                                            fontSize: "0.75rem",
+                                            letterSpacing: "0.04em",
+                                        }}
+                                    >
+                                        COMING SOON
+                                    </Box>
+                                    <Box component="img" src="/cat-poses/cat-walk.svg" alt="My Ragdoll cat, on her way" sx={{ height: "58%", width: "auto" }} />
+                                </Box>
+                            ) : project.imageUrl ? (
                                 <Box component="img" src={project.imageUrl} alt={project.name} sx={projectImage} />
                             ) : (
                                 <Box sx={imagePlaceholder}>
@@ -125,8 +162,7 @@ export default function Projects() {
                                             startIcon={<LaunchIcon />}
                                             component="a"
                                             href={project.liveUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            {...linkTarget(project.liveUrl)}
                                         >
                                             Live Site
                                         </Button>
@@ -138,8 +174,7 @@ export default function Projects() {
                                             startIcon={<GitHubIcon />}
                                             component="a"
                                             href={g.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            {...linkTarget(g.url)}
                                         >
                                             {/* One repo: "GitHub"; several: "GitHub: UI", "GitHub: API" */}
                                             {project.github.length > 1 ? `GitHub: ${g.label}` : "GitHub"}
