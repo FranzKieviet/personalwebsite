@@ -3,6 +3,7 @@
 import { AppBar, Toolbar, Typography, Box, Button} from "@mui/material";
 import Image from "next/image";
 import { RESUME_URL } from "@/lib/links";
+import CatPeek, { catHost } from "./CatPeek";
 
 const navButtonStyle = {
   color: "gray",
@@ -51,19 +52,25 @@ export default function Navbar() {
 
         {/* RIGHT SIDE (navigation links) */}
         <Box sx={{ flexGrow: 1 }} /> {/* This is a spacer that pushes the links to the right */}
-            <Button sx={navButtonStyle} component="a" href="/#top">
+            {/* On hover a cat paw, tail or head hangs down from under each link */}
+            <Button className={catHost} sx={navButtonStyle} component="a" href="/#top">
               Home
+              <CatPeek pose="paw" side="center" direction="down" />
             </Button>
-            <Button sx={navButtonStyle} component="a" href="/#about">
+            <Button className={catHost} sx={navButtonStyle} component="a" href="/#about">
               About
+              <CatPeek pose="tail" side="center" direction="down" />
             </Button>
-            <Button sx={navButtonStyle} component="a" href="/#experience">
+            <Button className={catHost} sx={navButtonStyle} component="a" href="/#experience">
               Experience
+              <CatPeek pose="head" side="center" direction="down" />
             </Button>
-            <Button sx={navButtonStyle} component="a" href="/#projects">
+            <Button className={catHost} sx={navButtonStyle} component="a" href="/#projects">
               Projects
+              <CatPeek pose="paw" side="center" direction="down" />
             </Button>
             <Button
+              className={catHost}
               sx={navButtonStyle}
               component="a"
               href={RESUME_URL}
@@ -71,6 +78,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
             >
               Resume
+              <CatPeek pose="tail" side="center" direction="down" />
             </Button>
 
       </Toolbar>

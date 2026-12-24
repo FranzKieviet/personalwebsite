@@ -12,6 +12,14 @@ import {
 
 import { Container, Box, Typography } from "@mui/material";
 import AboutScene from "./AboutScene";
+import CatPeek, { catHost, type CatPose } from "./CatPeek";
+
+// Which cat part pops out of each skills box on hover (cycled), so they don't all match
+const SKILL_CATS: { pose: CatPose; side: "left" | "center" | "right" }[] = [
+    { pose: "paw", side: "right" },
+    { pose: "head", side: "center" },
+    { pose: "tail", side: "left" },
+];
 
 const bartBlue = "#0099D8";
 const location = "Orange County, CA";
@@ -199,8 +207,9 @@ export default function About() {
                         gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr" },
                     }}
                 >
-                    {skillGroups.map((group) => (
-                        <Box key={group.title} sx={card}>
+                    {skillGroups.map((group, i) => (
+                        <Box key={group.title} className={catHost} sx={card}>
+                            <CatPeek {...SKILL_CATS[i % SKILL_CATS.length]} />
                             <Typography sx={{ ...factLabel, mb: 1.5 }}>{group.title.toUpperCase()}</Typography>
                             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                                 {group.skills.map((skill) => (

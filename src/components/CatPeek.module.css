@@ -1,0 +1,138 @@
+/*
+ * Cat that pops out of an element's edge on hover. Artwork lives in public/cat-poses/.
+ *
+ * The cat sits in a clipping "window" just outside the host's edge and slides into view,
+ * so it works on any element (cards, links) without needing the host's background to hide it.
+ */
+
+/* Add to the element the cat pops out of */
+.host {
+  position: relative;
+}
+
+/* Zero-height anchor along the host's top (or bottom) edge; positions the window and paws */
+.anchor {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.left {
+  left: 20px;
+}
+
+.center {
+  left: 50%;
+  margin-left: -36px;
+}
+
+.right {
+  right: 20px;
+}
+
+/* Clipping window above the edge: the cat is hidden below its bottom until hover */
+.window {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46px;
+  overflow: hidden;
+}
+
+/* "down": hang from the host's bottom edge instead (used in the navbar, which sits at the top of the screen) */
+.down {
+  top: 100%;
+}
+
+.down .window {
+  bottom: auto;
+  top: 0;
+  transform: scaleY(-1);
+}
+
+.cat {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 100%);
+  transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.head {
+  width: 50px;
+}
+
+.paw {
+  width: 21px;
+  transform-origin: 50% 100%;
+}
+
+.tail {
+  width: 31px;
+  transform-origin: 50% 100%;
+}
+
+/* Little front paws that grip the edge once the head is up */
+.paws {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 50px;
+  margin-left: -25px;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* ---------- Hover / keyboard focus ---------- */
+
+.host:is(:hover, :focus-visible, :focus-within) .head {
+  transform: translate(-50%, 8px);
+}
+
+.host:is(:hover, :focus-visible, :focus-within) .paws {
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+.host:is(:hover, :focus-visible, :focus-within) .paw {
+  transform: translate(-50%, 8px);
+  animation: catWave 0.5s 0.3s ease-in-out 3 alternate;
+}
+
+.host:is(:hover, :focus-visible, :focus-within) .tail {
+  transform: translate(-50%, 6px);
+  animation: catSwish 0.8s 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes catWave {
+  from {
+    transform: translate(-50%, 8px) rotate(-12deg);
+  }
+  to {
+    transform: translate(-50%, 8px) rotate(14deg);
+  }
+}
+
+@keyframes catSwish {
+  from {
+    transform: translate(-50%, 6px) rotate(-9deg);
+  }
+  to {
+    transform: translate(-50%, 6px) rotate(11deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat,
+  .paws {
+    transition: none;
+  }
+  .host:is(:hover, :focus-visible, :focus-within) .cat {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import ImageIcon from '@mui/icons-material/Image';
 import LaunchIcon from '@mui/icons-material/Launch';
 
 import { Container, Box, Typography, Button } from "@mui/material";
+import CatPeek, { catHost, type CatPose } from "./CatPeek";
 
 const bartBlue = "#0099D8";
 
@@ -28,17 +29,30 @@ const projects: Project[] = [
     },
 ];
 
+// Which cat part pops out of each project card on hover (cycled)
+const PROJECT_CAT_POSES: CatPose[] = ["head", "paw", "tail"];
+
+// Lifts on hover (with the cat) and fills the grid cell
+const projectWrapper = {
+    display: "flex",
+    flexDirection: "column",
+    transition: "transform 0.22s ease",
+    "&:hover": {
+        transform: "translateY(-8px)",
+    },
+};
+
 const projectCard = {
     backgroundColor: "white",
     borderRadius: 2,
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
+    flexGrow: 1,
     textAlign: "left",
     // smooth hover transitions
-    transition: "transform 0.22s ease, box-shadow 0.22s ease",
+    transition: "box-shadow 0.22s ease",
     "&:hover": {
-        transform: "translateY(-8px)",
         boxShadow: "0 10px 20px rgba(0,0,0,0.12), 0 6px 6px rgba(0,0,0,0.08)",
     }
 };
@@ -79,8 +93,11 @@ export default function Projects() {
                     // 1 column on xs, 2 columns on sm+
                     gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
                 }}>
-                    {projects.map((project) => (
-                        <Box key={project.name} sx={projectCard}>
+                    {projects.map((project, i) => (
+                        // Outer wrapper: lifts on hover and hosts the cat (the card itself clips overflow)
+                        <Box key={project.name} className={catHost} sx={projectWrapper}>
+                        <CatPeek pose={PROJECT_CAT_POSES[i % PROJECT_CAT_POSES.length]} side="right" />
+                        <Box sx={projectCard}>
                             {project.imageUrl ? (
                                 <Box component="img" src={project.imageUrl} alt={project.name} sx={projectImage} />
                             ) : (
@@ -136,6 +153,7 @@ export default function Projects() {
                                     )}
                                 </Box>
                             </Box>
+                        </Box>
                         </Box>
                     ))}
                 </Box>
