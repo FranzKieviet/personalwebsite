@@ -4,6 +4,7 @@ import { Container, Box } from "@mui/material";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import BartTrain from "@/components/BartTrain";
 import Projects from "@/components/Projects";
 
@@ -24,6 +25,8 @@ export default function Home() {
       <BartTrain />
 
       <About />
+
+      <Experience />
 
       <Projects />
     </Box>

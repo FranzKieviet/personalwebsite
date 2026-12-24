@@ -57,6 +57,9 @@ export default function Navbar() {
             <Button sx={navButtonStyle} component="a" href="/#about">
               About
             </Button>
+            <Button sx={navButtonStyle} component="a" href="/#experience">
+              Experience
+            </Button>
             <Button sx={navButtonStyle} component="a" href="/#projects">
               Projects
             </Button>
