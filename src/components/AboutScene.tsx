@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- decorative SVGs; next/image adds nothing here */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./AboutScene.module.css";
+import { useTrains } from "./TrainDispatcher";
 
 const ASSETS = "/about-me-scene";
 
@@ -17,6 +18,21 @@ function isDaytime(date = new Date()) {
 export default function AboutScene({ fill = false }: { fill?: boolean }) {
     // null until mounted: the server can't know the visitor's local time, so we wait for the browser.
     const [day, setDay] = useState<boolean | null>(null);
+    const trains = useTrains();
+    const setSceneVisible = trains?.setSceneVisible;
+    const figureRef = useRef<HTMLElement>(null);
+
+    // Tell the dispatcher whether the scene is on screen, so the train only stops here when someone can see it.
+    useEffect(() => {
+        const el = figureRef.current;
+        if (!el || !setSceneVisible) return;
+        const io = new IntersectionObserver(([entry]) => setSceneVisible(entry.isIntersecting), { threshold: 0.6 });
+        io.observe(el);
+        return () => {
+            io.disconnect();
+            setSceneVisible(false);
+        };
+    }, [setSceneVisible]);
 
     useEffect(() => {
         const update = () => setDay(isDaytime());
@@ -34,7 +50,7 @@ export default function AboutScene({ fill = false }: { fill?: boolean }) {
     ].join(" ");
 
     return (
-        <figure className={classes}>
+        <figure ref={figureRef} className={classes}>
             <div className={styles.scene}>
                 <svg className={styles.hills} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M0 110L90 70L190 96L310 40L430 92L560 58L690 84L820 22L930 64L1000 44V200H0Z" style={{ fill: "var(--hill1)" }} />
@@ -55,6 +71,19 @@ export default function AboutScene({ fill = false }: { fill?: boolean }) {
                 </svg>
                 <img className={styles.tower} src={`${ASSETS}/berkeley-campanile.svg`} alt="Berkeley Campanile" />
                 <div className={styles.bed} />
+                {/* The same train that just crossed the bottom of the screen pulls into the station */}
+                {trains && trains.reducedMotion && (
+                    <img className={`${styles.train} ${styles.parked}`} src={trains.trip.href} alt="" />
+                )}
+                {trains && !trains.reducedMotion && trains.phase === "station" && (
+                    <img
+                        key={trains.trip.id}
+                        className={`${styles.train} ${trains.trip.direction === "right" ? styles.stationRight : styles.stationLeft}`}
+                        src={trains.trip.href}
+                        alt=""
+                        onAnimationEnd={trains.stationDone}
+                    />
+                )}
                 <div className={styles.platform} />
                 <img className={styles.cat} src={`${ASSETS}/ragdoll-cat.svg`} alt="My Ragdoll cat" />
             </div>

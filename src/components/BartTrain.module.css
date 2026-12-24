@@ -1,9 +1,14 @@
+/* Pinned to the bottom of the screen so it stays in view while scrolling */
 .track {
-  position: relative;
-  width: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 36px;
-  margin-top: 24px;
   overflow: hidden;
+  z-index: 1000;
+  /* Let clicks pass through the empty track to the page underneath; only the train itself is hoverable */
+  pointer-events: none;
 }
 
 .train {
@@ -14,17 +19,22 @@
   will-change: transform;
 }
 
-/* One trip per mount; the component swaps in the next train when it ends */
+/* One crossing per mount (~10.5s). When it ends, TrainDispatcher decides what happens next
+   (pull into the About scene, or wait for the next train). */
 .rideRight {
-  animation: ride-right 14s linear 1 both;
+  animation: ride-right 10.5s linear 1 both;
 }
 
 .rideLeft {
-  animation: ride-left 14s linear 1 both;
+  animation: ride-left 10.5s linear 1 both;
 }
 
 /* Pause the train when hovered so people can take a look */
-.track:hover .train {
+.train {
+  pointer-events: auto;
+}
+
+.train:hover {
   animation-play-state: paused;
 }
 
@@ -49,27 +59,20 @@
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Cross the screen in 75% of the trip, then wait offscreen before the next train */
 @keyframes ride-right {
-  0% {
+  from {
     transform: translateX(-100%);
   }
-  75% {
-    transform: translateX(100vw);
-  }
-  100% {
+  to {
     transform: translateX(100vw);
   }
 }
 
 @keyframes ride-left {
-  0% {
+  from {
     transform: translateX(100vw);
   }
-  75% {
-    transform: translateX(-100%);
-  }
-  100% {
+  to {
     transform: translateX(-100%);
   }
 }

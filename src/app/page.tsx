@@ -7,28 +7,36 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import BartTrain from "@/components/BartTrain";
 import Projects from "@/components/Projects";
+import TrainDispatcher from "@/components/TrainDispatcher";
 
 export default function Home() {
   return (
+    // One train at a time: crosses the bottom of the screen, then pulls into the About scene
+    <TrainDispatcher>
     <Box
       sx={{
         minHeight: "100vh",
         background: "linear-gradient(135deg, #ffffff, #0099D8)",
+        // Room at the bottom so the fixed train track never covers the end of the page
+        pb: "44px",
       }}
     >
       <Navbar />
 
-      <Container maxWidth="md" sx={{ mt: 10, textAlign: "center" }}>
+      {/* mb keeps the gap the train track used to take up between the intro and About */}
+      <Container maxWidth="md" sx={{ mt: 10, mb: 7.5, textAlign: "center" }}>
         <Hero />
       </Container>
-
-      <BartTrain />
 
       <About />
 
       <Experience />
 
       <Projects />
+
+      {/* Fixed to the bottom of the screen (see BartTrain.module.css) */}
+      <BartTrain />
     </Box>
+    </TrainDispatcher>
   );
 }

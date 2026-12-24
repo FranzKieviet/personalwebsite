@@ -107,6 +107,32 @@
   border-top: 4px solid var(--rail);
 }
 
+.train {
+  left: 0;
+  bottom: 44px;
+  height: 56px;
+  width: auto !important;
+  max-width: none !important;
+  transform: translateX(-100%);
+}
+
+/*
+ * Station stop (driven by TrainDispatcher): arrive and slow to a stop centred on the platform,
+ * dwell, then pull away. 21s total: arrive 8s (0–38%), dwell 5s (38–62%), depart 8s (62–100%).
+ * Per-keyframe timing functions give the braking / accelerating feel.
+ */
+.stationRight {
+  animation: stationRight 21s linear 1 both;
+}
+
+.stationLeft {
+  animation: stationLeft 21s linear 1 both;
+}
+
+/* Reduced motion: a train simply waits at the platform */
+.parked {
+  transform: translateX(calc(50cqw - 50%));
+}
 
 .platform {
   left: 0;
@@ -123,6 +149,41 @@
   width: auto;
 }
 
+@keyframes stationRight {
+  0% {
+    transform: translateX(-100%);
+    animation-timing-function: cubic-bezier(0.3, 0.45, 0.4, 1); /* brake */
+  }
+  38% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.55); /* accelerate */
+  }
+  100% {
+    transform: translateX(100cqw);
+  }
+}
+
+@keyframes stationLeft {
+  0% {
+    transform: translateX(100cqw);
+    animation-timing-function: cubic-bezier(0.3, 0.45, 0.4, 1);
+  }
+  38% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.55);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
 
 @container (max-width: 560px) {
   .bridge {
@@ -139,3 +200,4 @@
   }
 }
 
+/* Reduced motion is handled in AboutScene.tsx: it renders a .parked train instead of animating one. */
