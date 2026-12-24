@@ -34,6 +34,29 @@ const navButtonStyle = {
   },
 };
 
+// Section links (About / Experience / Projects) are hidden on phones to keep the bar from crowding;
+// visitors scroll through those sections anyway. Resume and Contact always show.
+const sectionLinkStyle = {
+  ...navButtonStyle,
+  display: { xs: "none", sm: "inline-flex" },
+};
+
+// Contact is the main call to action: a thin blue outline makes it stand out a little
+const contactButtonStyle = {
+  ...navButtonStyle,
+  ml: 0.5,
+  px: 1.75,
+  color: "#0099D8",
+  border: "1.5px solid #0099D8",
+  borderRadius: 999,
+  "&:hover": {
+    color: "#ffffff",
+    backgroundColor: "#0099D8",
+  },
+  // No underline animation on the outlined button
+  "&::after": { display: "none" },
+};
+
 export default function Navbar() {
   return (
     <AppBar
@@ -65,15 +88,15 @@ export default function Navbar() {
         <Box sx={{ flexGrow: 1 }} /> {/* This is a spacer that pushes the links to the right */}
             <DayNightToggle />
             {/* On hover a cat paw, tail or head hangs down from under each link */}
-            <Button className={catHost} sx={navButtonStyle} component="a" href="/#about">
+            <Button className={catHost} sx={sectionLinkStyle} component="a" href="/#about">
               About
               <CatPeek pose="tail" side="center" direction="down" />
             </Button>
-            <Button className={catHost} sx={navButtonStyle} component="a" href="/#experience">
+            <Button className={catHost} sx={sectionLinkStyle} component="a" href="/#experience">
               Experience
               <CatPeek pose="head" side="center" direction="down" />
             </Button>
-            <Button className={catHost} sx={navButtonStyle} component="a" href="/#projects">
+            <Button className={catHost} sx={sectionLinkStyle} component="a" href="/#projects">
               Projects
               <CatPeek pose="paw" side="center" direction="down" />
             </Button>
@@ -87,6 +110,10 @@ export default function Navbar() {
             >
               Resume
               <CatPeek pose="tail" side="center" direction="down" />
+            </Button>
+            <Button className={catHost} sx={contactButtonStyle} component="a" href="/#contact">
+              Contact
+              <CatPeek pose="paw" side="center" direction="down" />
             </Button>
 
       </Toolbar>
