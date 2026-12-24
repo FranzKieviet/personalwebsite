@@ -2,7 +2,9 @@
 title: Busable
 summary: An app to find your nearest bus stops, what they serve, and where they can take you.
 coverImage: /devlogs/busable/cover.png
-githubUrl: https://github.com/FranzKieviet/busable
+github:
+  - { label: API, url: https://github.com/FranzKieviet/busable }
+  - { label: UI, url: https://github.com/FranzKieviet/busable-ui }
 liveUrl: https://franzkieviet.com/busable
 techStack: [Python, C# / .NET, React, MongoDB Atlas, AWS S3, Overture Maps]
 ---

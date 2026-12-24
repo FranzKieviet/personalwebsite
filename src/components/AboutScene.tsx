@@ -1,0 +1,82 @@
+/* eslint-disable @next/next/no-img-element -- decorative SVGs; next/image adds nothing here */
+import { useEffect, useRef } from "react";
+import styles from "./AboutScene.module.css";
+import { useTrains } from "./TrainDispatcher";
+import { useDayNight } from "@/lib/dayNight";
+
+const ASSETS = "/about-me-scene";
+
+// fill: stretch to the height of the parent (e.g. a grid row) instead of using the scene's own height.
+export default function AboutScene({ fill = false }: { fill?: boolean }) {
+    // Follows the site-wide day/night mode (visitor's local time, or the navbar toggle).
+    // null until mounted: the server can't know the mode, so the scene stays hidden until then.
+    const mode = useDayNight();
+    const day = mode === null ? null : mode === "day";
+    const trains = useTrains();
+    const setSceneVisible = trains?.setSceneVisible;
+    const figureRef = useRef<HTMLElement>(null);
+
+    // Tell the dispatcher whether the scene is on screen, so the train only stops here when someone can see it.
+    useEffect(() => {
+        const el = figureRef.current;
+        if (!el || !setSceneVisible) return;
+        const io = new IntersectionObserver(([entry]) => setSceneVisible(entry.isIntersecting), { threshold: 0.6 });
+        io.observe(el);
+        return () => {
+            io.disconnect();
+            setSceneVisible(false);
+        };
+    }, [setSceneVisible]);
+
+    const classes = [
+        styles.bay,
+        fill ? styles.fill : "",
+        day === false ? styles.dark : "",
+        day === null ? styles.pending : "",
+    ].join(" ");
+
+    return (
+        <figure ref={figureRef} className={classes}>
+            <div className={styles.scene}>
+                <svg className={styles.hills} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 110L90 70L190 96L310 40L430 92L560 58L690 84L820 22L930 64L1000 44V200H0Z" style={{ fill: "var(--hill1)" }} />
+                    <path d="M0 150L130 116L270 146L420 122L600 150L760 96L890 118L1000 88V200H0Z" style={{ fill: "var(--hill2)" }} />
+                </svg>
+                <svg className={styles.ground} viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 5H1000V100H0Z" style={{ fill: "var(--water)" }} />
+                    <path d="M660 100L715 8L770 0H1000V100Z" style={{ fill: "var(--land)" }} />
+                </svg>
+                <img className={styles.bridge} src={`${ASSETS}/golden-gate-bridge.svg`} alt="Golden Gate Bridge" />
+                <svg className={styles.fog} viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+                    <g style={{ fill: "var(--fog)" }}>
+                        <rect x="-40" y="34" width="330" height="13" rx="6.5" />
+                        <rect x="60" y="46" width="420" height="12" rx="6" />
+                        <rect x="390" y="30" width="250" height="12" rx="6" />
+                        <rect x="520" y="44" width="230" height="11" rx="5.5" />
+                    </g>
+                </svg>
+                <img className={styles.tower} src={`${ASSETS}/berkeley-campanile.svg`} alt="Berkeley Campanile" />
+                <div className={styles.bed} />
+                {/* The same train that just crossed the bottom of the screen pulls into the station */}
+                {trains && trains.reducedMotion && (
+                    <img className={`${styles.train} ${styles.parked}`} src={trains.trip.href} alt="" />
+                )}
+                {trains && !trains.reducedMotion && trains.phase === "station" && (
+                    <img
+                        key={trains.trip.id}
+                        className={`${styles.train} ${trains.trip.direction === "right" ? styles.stationRight : styles.stationLeft}`}
+                        src={trains.trip.href}
+                        alt=""
+                        onAnimationEnd={trains.stationDone}
+                    />
+                )}
+                <div className={styles.platform} />
+                {day === false ? (
+                    <img className={styles.catSleep} src="/cat-poses/cat-sleep.svg" alt="My Ragdoll cat, asleep on the platform" />
+                ) : (
+                    <img className={styles.cat} src={`${ASSETS}/ragdoll-cat.svg`} alt="My Ragdoll cat" />
+                )}
+            </div>
+        </figure>
+    );
+}

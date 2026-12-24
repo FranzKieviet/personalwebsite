@@ -1,0 +1,214 @@
+/* Bay Area scene for the About section. Artwork lives in public/about-me-scene/. */
+
+.bay {
+  --sky: #dcebf3;
+  --hill1: #c3d8d6;
+  --hill2: #a9c5bd;
+  --water: #b4d3e2;
+  --land: #8fb0a0;
+  --fog: #f4f9fb;
+  --bed: #8d9298;
+  --rail: #5f656c;
+  --plat: #c9c6bf;
+  container-type: inline-size;
+  margin: 0;
+}
+
+.dark {
+  --sky: #1b2a3d;
+  --hill1: #25384c;
+  --hill2: #2c4454;
+  --water: #223a50;
+  --land: #2f4a4c;
+  --fog: #5b7084;
+  --bed: #3a4149;
+  --rail: #7b838b;
+  --plat: #6d6f70;
+}
+
+/* The SVG files have fixed (daytime) colours, so dim them at night to match the sky. */
+.dark .scene img {
+  filter: brightness(0.72) saturate(0.85);
+}
+
+/* Until the visitor's local time is known, keep the space reserved but hide the scene. */
+.pending .scene {
+  visibility: hidden;
+}
+
+.bay * {
+  box-sizing: border-box;
+}
+
+/* Fill mode: stretch to the height of the grid row it sits in (e.g. next to the quick facts). */
+.fill {
+  height: 100%;
+}
+
+.fill .scene {
+  height: 100%;
+  min-height: 250px;
+  box-shadow: 0 2px 10px rgba(0, 70, 122, 0.08);
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  height: clamp(250px, 37cqw, 360px);
+  background: var(--sky);
+  border-radius: 14px;
+  transition: background 0.6s ease;
+}
+
+.scene > * {
+  position: absolute;
+}
+
+.hills {
+  left: 0;
+  bottom: 84px;
+  width: 100%;
+  height: 46%;
+}
+
+.ground {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+}
+
+.bridge {
+  left: 2cqw;
+  bottom: 92px;
+  width: 64cqw;
+}
+
+.tower {
+  right: 9cqw;
+  bottom: 96px;
+  height: clamp(135px, 21cqw, 205px);
+}
+
+.fog {
+  left: 0;
+  bottom: 88px;
+  width: 100%;
+  height: 70px;
+  opacity: 0.72;
+}
+
+.bed {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46px;
+  background: var(--bed);
+  border-top: 4px solid var(--rail);
+}
+
+.train {
+  left: 0;
+  bottom: 44px;
+  height: 56px;
+  width: auto !important;
+  max-width: none !important;
+  transform: translateX(-100%);
+}
+
+/*
+ * Station stop (driven by TrainDispatcher): arrive and slow to a stop centred on the platform,
+ * dwell, then pull away. 21s total: arrive 8s (0–38%), dwell 5s (38–62%), depart 8s (62–100%).
+ * Per-keyframe timing functions give the braking / accelerating feel.
+ */
+.stationRight {
+  animation: stationRight 21s linear 1 both;
+}
+
+.stationLeft {
+  animation: stationLeft 21s linear 1 both;
+}
+
+/* Reduced motion: a train simply waits at the platform */
+.parked {
+  transform: translateX(calc(50cqw - 50%));
+}
+
+.platform {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 32px;
+  background: linear-gradient(#e3b63c 0 9px, var(--plat) 9px);
+}
+
+.cat {
+  left: 8cqw;
+  bottom: 7px;
+  height: 80px;
+  width: auto;
+}
+
+/* Night: the cat curls up asleep on the platform (same scale as the boxed cat) */
+.catSleep {
+  left: 8cqw;
+  bottom: 6px;
+  height: 46px;
+  width: auto;
+}
+
+@keyframes stationRight {
+  0% {
+    transform: translateX(-100%);
+    animation-timing-function: cubic-bezier(0.3, 0.45, 0.4, 1); /* brake */
+  }
+  38% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.55); /* accelerate */
+  }
+  100% {
+    transform: translateX(100cqw);
+  }
+}
+
+@keyframes stationLeft {
+  0% {
+    transform: translateX(100cqw);
+    animation-timing-function: cubic-bezier(0.3, 0.45, 0.4, 1);
+  }
+  38% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translateX(calc(50cqw - 50%));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.55);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@container (max-width: 560px) {
+  .bridge {
+    width: 150cqw;
+    max-width: none;
+    left: -84cqw;
+  }
+  .tower {
+    right: 7cqw;
+  }
+  .cat {
+    height: 70px;
+    left: 5cqw;
+  }
+  .catSleep {
+    height: 40px;
+    left: 5cqw;
+  }}
+
+/* Reduced motion is handled in AboutScene.tsx: it renders a .parked train instead of animating one. */

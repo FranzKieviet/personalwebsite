@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import DevLogPage from "@/components/DevLogPage";
-import { getDevLogSlugs, getDevLog } from "@/lib/devlogs";
+import { getDevLogSlugs, getDevLog, getOtherDevLogs } from "@/lib/devlogs";
 
 // Only slugs with a matching content/devlogs/<slug>.md are valid; anything else 404s
 export const dynamicParams = false;
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const log = getDevLog((await params).slug);
     if (!log) notFound();
-    return <DevLogPage log={log} />;
+    return <DevLogPage log={log} otherLogs={getOtherDevLogs(log.slug)} />;
 }

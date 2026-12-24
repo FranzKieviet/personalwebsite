@@ -3,10 +3,11 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArticleIcon from '@mui/icons-material/Article';
 import { RESUME_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 
-import { Container, Stack, IconButton, Box, Typography } from "@mui/material";
+import { Container, Stack, Button, Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
 const buttonHoverStyle = {
+  color: "var(--icon)",
   transition: "all 0.3s ease",
   "&:hover": {
     color: "#0099D8",
@@ -126,17 +127,26 @@ export default function Hero() {
 
                     {/* Button group, centered under the text column */}
                     <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
-                        {/* Stack to handle the layout between the buttons */}
-                        <Stack direction="row" spacing={3}>
-                            <IconButton href={RESUME_URL} target="_blank" rel="noopener noreferrer" aria-label="Resume" title="Resume" size="medium" sx={buttonHoverStyle}>
-                                <ArticleIcon fontSize="large"/>
-                            </IconButton>
-                            <IconButton href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" size="medium" sx={buttonHoverStyle}>
-                                <GitHubIcon fontSize="large"/>
-                            </IconButton>
-                            <IconButton href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" size="medium" sx={buttonHoverStyle}>
-                                <LinkedInIcon fontSize="large"/>
-                            </IconButton>
+                        {/* Icon with a small label underneath, so each link is clear at a glance */}
+                        <Stack direction="row" spacing={2}>
+                            {[
+                                { label: "Resume", href: RESUME_URL, icon: <ArticleIcon fontSize="large" /> },
+                                { label: "GitHub", href: GITHUB_URL, icon: <GitHubIcon fontSize="large" /> },
+                                { label: "LinkedIn", href: LINKEDIN_URL, icon: <LinkedInIcon fontSize="large" /> },
+                            ].map((link) => (
+                                <Button
+                                    key={link.label}
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    sx={{ ...buttonHoverStyle, flexDirection: "column", gap: 0.25, minWidth: 72, px: 1, textTransform: "none" }}
+                                >
+                                    {link.icon}
+                                    <Box component="span" sx={{ fontSize: "0.8rem", fontWeight: 600, lineHeight: 1.2 }}>
+                                        {link.label}
+                                    </Box>
+                                </Button>
+                            ))}
                         </Stack>
                     </Box>
                 </Box>
