@@ -43,7 +43,7 @@ const projectWrapper = {
 };
 
 const projectCard = {
-    backgroundColor: "white",
+    backgroundColor: "var(--card)",
     borderRadius: 2,
     overflow: "hidden",
     display: "flex",
@@ -66,7 +66,7 @@ const projectImage = {
 
 const imagePlaceholder = {
     ...projectImage,
-    bgcolor: "#c2e7f6ff",
+    bgcolor: "var(--band)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -107,10 +107,10 @@ export default function Projects() {
                             )}
 
                             <Box sx={{ p: 2, display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                                <Typography sx={{ fontWeight: "bold", fontSize: "1.25rem", color: "black" }}>
+                                <Typography sx={{ fontWeight: "bold", fontSize: "1.25rem", color: "var(--text-heading)" }}>
                                     {project.name}
                                 </Typography>
-                                <Typography sx={{ fontSize: "0.9rem", color: "gray", py: 1, flexGrow: 1 }}>
+                                <Typography sx={{ fontSize: "0.9rem", color: "var(--muted)", py: 1, flexGrow: 1 }}>
                                     {project.summary}
                                 </Typography>
 

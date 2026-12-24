@@ -12,7 +12,7 @@ import type { DevLog } from "@/lib/devlogs";
 const bartBlue = "#0099D8";
 
 const card = {
-    backgroundColor: "white",
+    backgroundColor: "var(--card)",
     borderRadius: 2,
     p: { xs: 2.5, md: 4 },
     mb: 3,
@@ -22,7 +22,7 @@ const card = {
 const bodyText = {
     fontSize: { xs: "0.95rem", md: "1.05rem" },
     lineHeight: 1.75,
-    color: "#333",
+    color: "var(--body-text)",
     mb: 2,
 };
 
@@ -43,7 +43,7 @@ const image = {
     width: "100%",
     display: "block",
     borderRadius: 2,
-    border: "1px solid #e0e0e0",
+    border: "1px solid var(--chip-border)",
 };
 
 // Map markdown elements onto the site's styles
@@ -65,14 +65,14 @@ const markdownComponents: Components = {
         <Box component="figure" sx={{ my: 2 }}>
             <Box component="img" src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" sx={image} />
             {title && (
-                <Typography component="figcaption" sx={{ fontSize: "0.8rem", color: "gray", textAlign: "center", mt: 1 }}>
+                <Typography component="figcaption" sx={{ fontSize: "0.8rem", color: "var(--muted)", textAlign: "center", mt: 1 }}>
                     {title}
                 </Typography>
             )}
         </Box>
     ),
     h3: ({ children }) => (
-        <Typography component="h3" sx={{ fontWeight: "bold", fontSize: { xs: "1.05rem", md: "1.2rem" }, color: "#385562", mt: 3, mb: 1 }}>
+        <Typography component="h3" sx={{ fontWeight: "bold", fontSize: { xs: "1.05rem", md: "1.2rem" }, color: "var(--title)", mt: 3, mb: 1 }}>
             {children}
         </Typography>
     ),
@@ -90,7 +90,8 @@ export default function DevLogPage({ log }: { log: DevLog }) {
         <Box
             sx={{
                 minHeight: "100vh",
-                background: "linear-gradient(135deg, #ffffff, #0099D8)",
+                background: "var(--page-bg)",
+        color: "var(--text)",
             }}
         >
             <Navbar />
@@ -110,18 +111,18 @@ export default function DevLogPage({ log }: { log: DevLog }) {
                     />
                 )}
                 <Box sx={{ ...card, ...(log.coverImage && { borderRadius: "0 0 8px 8px" }) }}>
-                    <Typography sx={{ fontWeight: "bold", fontSize: "0.75rem", color: "gray", letterSpacing: 1 }}>
+                    <Typography sx={{ fontWeight: "bold", fontSize: "0.75rem", color: "var(--muted)", letterSpacing: 1 }}>
                         DEV LOG
                     </Typography>
                     <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 1 }}>
                         <span className="sectionTitleUnderline">{log.title}</span>
                     </Typography>
-                    <Typography sx={{ ...bodyText, color: "gray" }}>{log.summary}</Typography>
+                    <Typography sx={{ ...bodyText, color: "var(--muted)" }}>{log.summary}</Typography>
 
                     {log.techStack && (
                         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 2 }}>
                             {log.techStack.map((tech) => (
-                                <Chip key={tech} label={tech} size="small" sx={{ bgcolor: "#c2e7f6ff", color: "#385562", fontWeight: "bold" }} />
+                                <Chip key={tech} label={tech} size="small" sx={{ bgcolor: "var(--band)", color: "var(--title)", fontWeight: "bold" }} />
                             ))}
                         </Box>
                     )}

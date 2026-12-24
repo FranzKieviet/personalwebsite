@@ -16,7 +16,8 @@ export default function Home() {
     <Box
       sx={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #ffffff, #0099D8)",
+        background: "var(--page-bg)",
+        color: "var(--text)",
         // Room at the bottom so the fixed train track never covers the end of the page
         pb: "44px",
       }}

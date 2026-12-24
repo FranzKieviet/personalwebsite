@@ -72,10 +72,10 @@ const jobs: Job[] = [
 // ---------- Styles ----------
 
 const card = {
-    backgroundColor: "white",
+    backgroundColor: "var(--card)",
     borderRadius: 3,
     p: { xs: 2.5, md: 3 },
-    boxShadow: "0 2px 10px rgba(0, 70, 122, 0.08)",
+    boxShadow: "var(--card-shadow)",
     textAlign: "left",
 };
 
@@ -85,10 +85,10 @@ const chip = {
     px: 1.25,
     py: 0.5,
     borderRadius: 999,
-    backgroundColor: "#eef8fd",
-    border: "1px solid #cfeaf7",
+    backgroundColor: "var(--chip-bg)",
+    border: "1px solid var(--chip-border)",
     fontSize: "0.8rem",
-    color: "#1f2d33",
+    color: "var(--text-strong)",
 };
 
 // ---------- Pieces ----------
@@ -163,13 +163,13 @@ function RoleLine({ roles }: { roles: Role[] }) {
                             width: 18,
                             height: 18,
                             borderRadius: "50%",
-                            bgcolor: i === 0 ? bartBlue : "white",
+                            bgcolor: i === 0 ? bartBlue : "var(--card)",
                             border: `4px solid ${bartBlue}`,
                             boxSizing: "border-box",
                         }}
                     />
-                    <Typography sx={{ fontWeight: 700, color: "#1f2d33", lineHeight: 1.3 }}>{role.title}</Typography>
-                    <Typography sx={{ fontSize: "0.8rem", color: "gray" }}>{role.dates}</Typography>
+                    <Typography sx={{ fontWeight: 700, color: "var(--text-strong)", lineHeight: 1.3 }}>{role.title}</Typography>
+                    <Typography sx={{ fontSize: "0.8rem", color: "var(--muted)" }}>{role.dates}</Typography>
                 </Box>
             ))}
         </Box>
@@ -193,10 +193,10 @@ export default function Experience() {
                             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                                 <CompanyLogo src={job.logo} name={job.company} />
                                 <Box>
-                                    <Typography sx={{ fontWeight: 800, fontSize: "1.3rem", color: "black", lineHeight: 1.2 }}>
+                                    <Typography sx={{ fontWeight: 800, fontSize: "1.3rem", color: "var(--text-heading)", lineHeight: 1.2 }}>
                                         {job.company}
                                     </Typography>
-                                    <Typography sx={{ fontSize: "0.85rem", color: "gray" }}>{job.location}</Typography>
+                                    <Typography sx={{ fontSize: "0.85rem", color: "var(--muted)" }}>{job.location}</Typography>
                                 </Box>
                             </Box>
 
@@ -208,7 +208,7 @@ export default function Experience() {
                                     <Typography
                                         component="li"
                                         key={i}
-                                        sx={{ fontSize: "0.95rem", lineHeight: 1.6, color: "#1f2d33", mb: 0.75 }}
+                                        sx={{ fontSize: "0.95rem", lineHeight: 1.6, color: "var(--text-strong)", mb: 0.75 }}
                                     >
                                         {h}
                                     </Typography>

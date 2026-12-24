@@ -4,9 +4,10 @@ import { AppBar, Toolbar, Typography, Box, Button} from "@mui/material";
 import Image from "next/image";
 import { RESUME_URL } from "@/lib/links";
 import CatPeek, { catHost } from "./CatPeek";
+import DayNightToggle from "./DayNightToggle";
 
 const navButtonStyle = {
-  color: "gray",
+  color: "var(--nav-text)",
   fontWeight: "bold",
   fontFamily: "Univers, sans-serif",
   transition: "all 0.3s ease",
@@ -52,6 +53,7 @@ export default function Navbar() {
 
         {/* RIGHT SIDE (navigation links) */}
         <Box sx={{ flexGrow: 1 }} /> {/* This is a spacer that pushes the links to the right */}
+            <DayNightToggle />
             {/* On hover a cat paw, tail or head hangs down from under each link */}
             <Button className={catHost} sx={navButtonStyle} component="a" href="/#top">
               Home

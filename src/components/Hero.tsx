@@ -7,6 +7,7 @@ import { Container, Stack, IconButton, Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
 const buttonHoverStyle = {
+  color: "var(--icon)",
   transition: "all 0.3s ease",
   "&:hover": {
     color: "#0099D8",

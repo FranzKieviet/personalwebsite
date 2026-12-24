@@ -149,6 +149,14 @@
   width: auto;
 }
 
+/* Night: the cat curls up asleep on the platform (same scale as the boxed cat) */
+.catSleep {
+  left: 8cqw;
+  bottom: 6px;
+  height: 46px;
+  width: auto;
+}
+
 @keyframes stationRight {
   0% {
     transform: translateX(-100%);
@@ -196,6 +204,10 @@
   }
   .cat {
     height: 70px;
+    left: 5cqw;
+  }
+  .catSleep {
+    height: 40px;
     left: 5cqw;
   }
 }

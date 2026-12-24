@@ -1,23 +1,17 @@
 /* eslint-disable @next/next/no-img-element -- decorative SVGs; next/image adds nothing here */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./AboutScene.module.css";
 import { useTrains } from "./TrainDispatcher";
+import { useDayNight } from "@/lib/dayNight";
 
 const ASSETS = "/about-me-scene";
 
-// Daytime is 7:00 AM up to (not including) 6:00 PM in the visitor's local time.
-const DAY_START_HOUR = 7;
-const NIGHT_START_HOUR = 18;
-
-function isDaytime(date = new Date()) {
-    const h = date.getHours();
-    return h >= DAY_START_HOUR && h < NIGHT_START_HOUR;
-}
-
 // fill: stretch to the height of the parent (e.g. a grid row) instead of using the scene's own height.
 export default function AboutScene({ fill = false }: { fill?: boolean }) {
-    // null until mounted: the server can't know the visitor's local time, so we wait for the browser.
-    const [day, setDay] = useState<boolean | null>(null);
+    // Follows the site-wide day/night mode (visitor's local time, or the navbar toggle).
+    // null until mounted: the server can't know the mode, so the scene stays hidden until then.
+    const mode = useDayNight();
+    const day = mode === null ? null : mode === "day";
     const trains = useTrains();
     const setSceneVisible = trains?.setSceneVisible;
     const figureRef = useRef<HTMLElement>(null);
@@ -33,14 +27,6 @@ export default function AboutScene({ fill = false }: { fill?: boolean }) {
             setSceneVisible(false);
         };
     }, [setSceneVisible]);
-
-    useEffect(() => {
-        const update = () => setDay(isDaytime());
-        update();
-        // Re-check every minute so the scene flips if someone has the page open at 7 AM / 6 PM.
-        const id = setInterval(update, 60_000);
-        return () => clearInterval(id);
-    }, []);
 
     const classes = [
         styles.bay,
@@ -85,7 +71,11 @@ export default function AboutScene({ fill = false }: { fill?: boolean }) {
                     />
                 )}
                 <div className={styles.platform} />
-                <img className={styles.cat} src={`${ASSETS}/ragdoll-cat.svg`} alt="My Ragdoll cat" />
+                {day === false ? (
+                    <img className={styles.catSleep} src="/cat-poses/cat-sleep.svg" alt="My Ragdoll cat, asleep on the platform" />
+                ) : (
+                    <img className={styles.cat} src={`${ASSETS}/ragdoll-cat.svg`} alt="My Ragdoll cat" />
+                )}
             </div>
         </figure>
     );

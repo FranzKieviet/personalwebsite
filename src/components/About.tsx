@@ -97,10 +97,10 @@ const skillGroups: SkillGroup[] = [
 // ---------- Styles ----------
 
 const card = {
-    backgroundColor: "white",
+    backgroundColor: "var(--card)",
     borderRadius: 3,
     p: { xs: 2.5, md: 3 },
-    boxShadow: "0 2px 10px rgba(0, 70, 122, 0.08)",
+    boxShadow: "var(--card-shadow)",
     textAlign: "left",
 };
 
@@ -108,7 +108,7 @@ const factLabel = {
     fontWeight: "bold",
     fontSize: "0.65rem",
     letterSpacing: "0.08em",
-    color: "gray",
+    color: "var(--muted)",
 };
 
 const skillChip = {
@@ -118,10 +118,10 @@ const skillChip = {
     px: 1.25,
     py: 0.5,
     borderRadius: 999,
-    backgroundColor: "#eef8fd",
-    border: "1px solid #cfeaf7",
+    backgroundColor: "var(--chip-bg)",
+    border: "1px solid var(--chip-border)",
     fontSize: "0.85rem",
-    color: "#1f2d33",
+    color: "var(--text-strong)",
     "& .skillIcon": {
         display: "inline-flex",
         color: bartBlue,
@@ -137,7 +137,7 @@ const skillChip = {
 
 export default function About() {
     return (
-        <Box id="about" sx={{ width: "100%", bgcolor: "#c2e7f6ff", py: 4 }}>
+        <Box id="about" sx={{ width: "100%", bgcolor: "var(--band)", py: 4 }}>
             <Container maxWidth="md" sx={{ p: 3 }}>
                 <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 3 }}>
                     <span className="sectionTitleUnderline">About Me:</span>
@@ -148,7 +148,7 @@ export default function About() {
                     {bio.map((paragraph, i) => (
                         <Typography
                             key={i}
-                            sx={{ fontSize: "1rem", lineHeight: 1.7, color: "#1f2d33", mb: i < bio.length - 1 ? 2 : 0 }}
+                            sx={{ fontSize: "1rem", lineHeight: 1.7, color: "var(--text-strong)", mb: i < bio.length - 1 ? 2 : 0 }}
                         >
                             {paragraph}
                         </Typography>
@@ -174,7 +174,7 @@ export default function About() {
                                         width: 40,
                                         height: 40,
                                         borderRadius: "50%",
-                                        bgcolor: "#eef8fd",
+                                        bgcolor: "var(--chip-bg)",
                                         color: bartBlue,
                                         display: "flex",
                                         alignItems: "center",
@@ -185,7 +185,7 @@ export default function About() {
                                 </Box>
                                 <Box>
                                     <Typography sx={factLabel}>{fact.label}</Typography>
-                                    <Typography sx={{ fontSize: "0.9rem", color: "black" }}>{fact.value}</Typography>
+                                    <Typography sx={{ fontSize: "0.9rem", color: "var(--text-heading)" }}>{fact.value}</Typography>
                                 </Box>
                             </Box>
                         ))}

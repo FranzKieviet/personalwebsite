@@ -4,6 +4,45 @@
   --website-blue: #0099D8;
   /* Deep navy for text that sits on the light-blue gradient (readable contrast) */
   --website-blue-dark: #00467A;
+
+  /* Site palette, day. The navbar's sun/moon toggle switches <html data-theme="night">. */
+  --page-bg: linear-gradient(135deg, #ffffff, #0099D8);
+  --text: rgba(0, 0, 0, 0.87);
+  --text-strong: #1f2d33;
+  --text-heading: #000000;
+  --body-text: #333333;
+  --muted: #808080;
+  --title: #385562;
+  --subtitle: #737475;
+  --nav-text: #808080;
+  --icon: rgba(0, 0, 0, 0.54);
+  --card: #ffffff;
+  --card-shadow: 0 2px 10px rgba(0, 70, 122, 0.08);
+  --band: #c2e7f6;
+  --chip-bg: #eef8fd;
+  --chip-border: #cfeaf7;
+}
+
+/* Site palette, night */
+:root[data-theme="night"] {
+  --background: #0f1b2b;
+  --website-blue-dark: #7cc8ec;
+  --page-bg: linear-gradient(135deg, #0f1b2b, #0b3a5c);
+  --text: #e6eef3;
+  --text-strong: #e6eef3;
+  --text-heading: #ffffff;
+  --body-text: #d5dfe6;
+  --muted: #9fb0bd;
+  --title: #cfe3ee;
+  --subtitle: #9fb0bd;
+  --nav-text: #b6c4cf;
+  --icon: #cfdbe4;
+  --card: #172636;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --band: #13283c;
+  --chip-bg: #1d3347;
+  --chip-border: #2a4a63;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -67,14 +106,14 @@ a {
   font-weight: bold;
   font-size: 2rem;
   margin-bottom: 1.5rem;
-  color: #385562;
+  color: var(--title);
 }
 
 .subSectionTitle {
   font-weight: bold;
   font-size: 1.25rem;
   margin-bottom: 1rem;
-  color: #737475;
+  color: var(--subtitle);
 }
 
 .sectionTitleUnderline {
