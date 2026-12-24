@@ -7,7 +7,7 @@ import CloudIcon from '@mui/icons-material/Cloud';
 import {
     siPython, siSharp, siOpenjdk, siTypescript,
     siReact, siNextdotjs, siDotnet, siDjango, siNodedotjs, siOpencv,
-    siTerraform, siDocker, siKubernetes, siMongodb, siGit,
+    siTerraform, siDocker, siMongodb, siGit,
 } from 'simple-icons/icons';
 
 import { Container, Box, Typography } from "@mui/material";
@@ -87,7 +87,6 @@ const skillGroups: SkillGroup[] = [
             { name: "AWS", icon: <CloudIcon sx={{ fontSize: 18 }} /> },
             { name: "Terraform", svg: siTerraform.svg },
             { name: "Docker", svg: siDocker.svg },
-            { name: "Kubernetes", svg: siKubernetes.svg },
             { name: "MongoDB", svg: siMongodb.svg },
             { name: "Git", svg: siGit.svg },
         ],
@@ -140,7 +139,7 @@ export default function About() {
         <Box id="about" sx={{ width: "100%", bgcolor: "var(--section-about)", py: 4 }}>
             <Container maxWidth="md" sx={{ p: 3 }}>
                 <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 3 }}>
-                    <span className="sectionTitleUnderline">About Me:</span>
+                    <span className="sectionTitleUnderline">About Me</span>
                 </Typography>
 
                 {/* Bio (full width) */}

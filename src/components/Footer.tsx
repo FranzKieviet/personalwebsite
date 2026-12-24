@@ -8,7 +8,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArticleIcon from "@mui/icons-material/Article";
 import SectionDivider from "./SectionDivider";
-import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL } from "@/lib/links";
+import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL, SITE_SOURCE_URL } from "@/lib/links";
 
 const bartBlue = "#0099D8";
 
@@ -107,6 +107,23 @@ export default function Footer({ from }: { from: string }) {
                         Website made by Franz Kieviet &copy;{" "}
                         {/* Server and browser could disagree only right at New Year */}
                         <span suppressHydrationWarning>{new Date().getFullYear()}</span>
+                        {" · "}
+                        <Box
+                            component="a"
+                            href={SITE_SOURCE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            sx={{
+                                color: "inherit",
+                                fontWeight: 600,
+                                textDecoration: "underline",
+                                textUnderlineOffset: "3px",
+                                textDecorationColor: "rgba(230, 238, 243, 0.4)",
+                                "&:hover": { color: "#ffffff", textDecorationColor: bartBlue },
+                            }}
+                        >
+                            View source on GitHub
+                        </Box>
                     </Typography>
                 </Box>
             </Box>

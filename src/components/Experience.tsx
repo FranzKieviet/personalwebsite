@@ -183,7 +183,7 @@ export default function Experience() {
         <Box id="experience" sx={{ width: "100%", bgcolor: "var(--section-experience)", py: 4 }}>
             <Container maxWidth="md" sx={{ p: 3 }}>
                 <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 3 }}>
-                    <span className="sectionTitleUnderline">Experience:</span>
+                    <span className="sectionTitleUnderline">Experience</span>
                 </Typography>
 
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
