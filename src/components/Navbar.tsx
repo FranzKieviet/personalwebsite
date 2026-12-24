@@ -2,6 +2,7 @@
 
 import { AppBar, Toolbar, Typography, Box, Button} from "@mui/material";
 import Image from "next/image";
+import Link from "next/link";
 import { RESUME_URL } from "@/lib/links";
 import CatPeek, { catHost } from "./CatPeek";
 import DayNightToggle from "./DayNightToggle";
@@ -42,23 +43,28 @@ export default function Navbar() {
       sx={{ top: 0, zIndex: (theme) => theme.zIndex.appBar, backdropFilter: "blur(4px)" }}
     >
       <Toolbar>
-        {/* LEFT SIDE (logo) */}
-        <Image
-            src="/franz-logo-bart-theme.png"
-            alt="Logo"
-            width={40}
-            height={40}
-            style={{ borderRadius: 8 }}
-        />
+        {/* LEFT SIDE (logo): takes you back to the top of the home page */}
+        <Link
+          href="/#top"
+          aria-label="Franz Kieviet, home"
+          title="Home"
+          style={{ display: "flex", borderRadius: 8, transition: "transform 0.2s ease" }}
+          onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.06)")}
+          onMouseLeave={(e) => (e.currentTarget.style.transform = "")}
+        >
+          <Image
+              src="/franz-logo-bart-theme.png"
+              alt=""
+              width={40}
+              height={40}
+              style={{ borderRadius: 8 }}
+          />
+        </Link>
 
         {/* RIGHT SIDE (navigation links) */}
         <Box sx={{ flexGrow: 1 }} /> {/* This is a spacer that pushes the links to the right */}
             <DayNightToggle />
             {/* On hover a cat paw, tail or head hangs down from under each link */}
-            <Button className={catHost} sx={navButtonStyle} component="a" href="/#top">
-              Home
-              <CatPeek pose="paw" side="center" direction="down" />
-            </Button>
             <Button className={catHost} sx={navButtonStyle} component="a" href="/#about">
               About
               <CatPeek pose="tail" side="center" direction="down" />
