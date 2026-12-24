@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/franz-logo-bart-theme.png" alt="Franz Kieviet logo" width="120" />
+  <img src=".github/logo.png" alt="Franz Kieviet logo" width="120" />
 </p>
 
 <h1 align="center">franzkieviet.com</h1>
