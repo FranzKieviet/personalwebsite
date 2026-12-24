@@ -107,6 +107,18 @@ a {
   animation: blink 1s steps(1) infinite;
 }
 
+/* Navbar logo: in night mode sit it on a white tile, or its black lines disappear into the dark page */
+.navLogo {
+  padding: 3px;
+  margin: -3px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+:root[data-theme="night"] .navLogo {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
 .blueText {
   color: var(--website-blue-dark);
   font-family: "Univers", sans-serif;

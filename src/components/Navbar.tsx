@@ -69,9 +69,10 @@ export default function Navbar() {
         {/* LEFT SIDE (logo): takes you back to the top of the home page */}
         <Link
           href="/#top"
+          className="navLogo" // gets a white tile in night mode (globals.css) so the black logo stays visible
           aria-label="Franz Kieviet, home"
           title="Home"
-          style={{ display: "flex", borderRadius: 8, transition: "transform 0.2s ease" }}
+          style={{ display: "flex", borderRadius: 8 }}
           onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.06)")}
           onMouseLeave={(e) => (e.currentTarget.style.transform = "")}
         >
