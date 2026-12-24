@@ -1,213 +1,230 @@
+import type { ReactNode } from "react";
 import LocationPinIcon from '@mui/icons-material/LocationPin';
 import SchoolIcon from '@mui/icons-material/School';
 import WorkIcon from '@mui/icons-material/Work';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import { siPython, siSharp, siDotnet, siTerraform, siIcloud, siReact, siGit, siDjango, siNodedotjs, siBuymeacoffee, siDocker, siKubernetes, siOpencv } from 'simple-icons/icons';
+import CloudIcon from '@mui/icons-material/Cloud';
+import {
+    siPython, siSharp, siOpenjdk, siTypescript,
+    siReact, siNextdotjs, siDotnet, siDjango, siNodedotjs, siOpencv,
+    siTerraform, siDocker, siKubernetes, siMongodb, siGit,
+} from 'simple-icons/icons';
 
-import { Container, IconButton, Box, Typography } from "@mui/material";
-
-const gold = "2px solid gold"
-const silver = "2px solid silver"
-const bronze = "2px solid #65401bff"
-const location = "Orange County, CA"
-const jobTitle = "Full Stack Software Engineer II"
-const company = "Pacific Life"
-
-const techStack = [
-  {name: "Python", icon: siPython, border: gold},
-  {name: "Git", icon: siGit, border: gold},
-  {name: "C#", icon: siSharp, border: silver},
-  {name: "Terraform", icon: siTerraform, border: silver},
-  {name: "AWS", icon: siIcloud, border: silver},
-  {name: "OpenCv", icon: siOpencv, border: silver},
-  {name: "DotNet", icon: siDotnet, border: bronze},
-  {name: "React", icon: siReact, border: bronze},
-  {name: "Django", icon: siDjango, border: bronze},
-  {name: "Java", icon: siBuymeacoffee, border: bronze},
-  {name: "Node.js", icon: siNodedotjs, border: bronze},
-  {name: "Docker", icon: siDocker, border: bronze},
-  {name: "Kubernetes", icon: siKubernetes, border: bronze}   
-];
+import { Container, Box, Typography } from "@mui/material";
+import AboutScene from "./AboutScene";
 
 const bartBlue = "#0099D8";
+const location = "Orange County, CA";
+const jobTitle = "Full Stack Software Engineer II";
+const company = "Pacific Life";
 
-const quickFactBox = {
+// ---------- Content ----------
+
+// Bio paragraphs. Edit freely; each string is one paragraph.
+const bio: ReactNode[] = [
+    <>
+        I&apos;m a full-stack software engineer at <strong>{company}</strong>, where I work across
+        the stack, from user-facing interfaces to back-end services and the cloud infrastructure
+        they run on.
+    </>,
+    <>
+        I studied Electrical Engineering &amp; Computer Science at <strong>UC Berkeley</strong>.
+        Outside of work I like to build things end to end. Most recently that&apos;s{" "}
+        <strong>Busable</strong>, an app that shows you the nearest bus stops, what they serve, and
+        where they can take you. I designed its architecture, data pipeline, and hosting myself,
+        with a focus on keeping it fast and cheap to run.
+    </>,
+    <>
+        I&apos;m especially interested in computer vision. I&apos;m also a big public transit fan.
+    </>,
+];
+
+type Fact = { label: string; value: string; icon: ReactNode };
+
+const facts: Fact[] = [
+    { label: "ROLE", value: `${jobTitle}, ${company}`, icon: <WorkIcon /> },
+    { label: "EDUCATION", value: "B.S. EECS, UC Berkeley", icon: <SchoolIcon /> },
+    { label: "BASED IN", value: location, icon: <LocationPinIcon /> },
+    { label: "INTERESTS", value: "Computer vision, full-stack systems", icon: <RocketLaunchIcon /> },
+];
+
+// A skill's icon is either a simple-icons SVG string or a React element (for logos simple-icons lacks).
+type Skill = { name: string; svg?: string; icon?: ReactNode };
+type SkillGroup = { title: string; skills: Skill[] };
+
+const skillGroups: SkillGroup[] = [
+    {
+        title: "Languages",
+        skills: [
+            { name: "Python", svg: siPython.svg },
+            { name: "C#", svg: siSharp.svg },
+            { name: "Java", svg: siOpenjdk.svg },
+            { name: "TypeScript", svg: siTypescript.svg },
+        ],
+    },
+    {
+        title: "Frameworks & Libraries",
+        skills: [
+            { name: ".NET", svg: siDotnet.svg },
+            { name: "React", svg: siReact.svg },
+            { name: "Next.js", svg: siNextdotjs.svg },
+            { name: "Django", svg: siDjango.svg },
+            { name: "Node.js", svg: siNodedotjs.svg },
+            { name: "OpenCV", svg: siOpencv.svg },
+        ],
+    },
+    {
+        title: "Cloud, DevOps & Data",
+        skills: [
+            { name: "AWS", icon: <CloudIcon sx={{ fontSize: 18 }} /> },
+            { name: "Terraform", svg: siTerraform.svg },
+            { name: "Docker", svg: siDocker.svg },
+            { name: "Kubernetes", svg: siKubernetes.svg },
+            { name: "MongoDB", svg: siMongodb.svg },
+            { name: "Git", svg: siGit.svg },
+        ],
+    },
+];
+
+// ---------- Styles ----------
+
+const card = {
     backgroundColor: "white",
-    borderRadius: 2,
-    padding: 1.5,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-start",
-    gap: 1,
+    borderRadius: 3,
+    p: { xs: 2.5, md: 3 },
+    boxShadow: "0 2px 10px rgba(0, 70, 122, 0.08)",
     textAlign: "left",
-    boxSizing: "border-box",
-    // Fill the grid cell width
-    width: "100%",
-    // smooth hover transitions
-    transition: "transform 0.22s ease, box-shadow 0.22s ease",
-    "&:hover": {
-        transform: "translateY(-8px)",
-        boxShadow: "0 10px 20px rgba(0,0,0,0.12), 0 6px 6px rgba(0,0,0,0.08)",
-        backgroundColor: "white",
-        zIndex: 2,
-    }
-}
+};
 
-const logoDevStyle = {
-    width: 24,
-    height: 24,
-    "& svg": {
-        width: 24,
-        height: 24,
+const factLabel = {
+    fontWeight: "bold",
+    fontSize: "0.65rem",
+    letterSpacing: "0.08em",
+    color: "gray",
+};
+
+const skillChip = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 0.75,
+    px: 1.25,
+    py: 0.5,
+    borderRadius: 999,
+    backgroundColor: "#eef8fd",
+    border: "1px solid #cfeaf7",
+    fontSize: "0.85rem",
+    color: "#1f2d33",
+    "& .skillIcon": {
+        display: "inline-flex",
+        color: bartBlue,
+    },
+    "& .skillIcon svg": {
+        width: 16,
+        height: 16,
         fill: bartBlue,
     },
 };
 
-const quickFactTextBox = {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    ml: 1
-};
-
-const quickFactTitle = {
-    fontWeight: "bold", 
-    fontSize: "0.65rem", 
-    color: "gray"
-};
-
-const quickFactText = {
-    fontSize: "0.8rem",
-    color: "black" 
-};
+// ---------- Component ----------
 
 export default function About() {
     return (
-        <Box id="about" sx={{ width: "100%", bgcolor: "#c2e7f6ff", py: 1 }}>
-            <Container maxWidth="md" sx={{ borderRadius: 2, p: 3 }}>
-                <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800' }}>
+        <Box id="about" sx={{ width: "100%", bgcolor: "#c2e7f6ff", py: 4 }}>
+            <Container maxWidth="md" sx={{ p: 3 }}>
+                <Typography className="sectionTitle" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: '800', mb: 3 }}>
                     <span className="sectionTitleUnderline">About Me:</span>
                 </Typography>
 
-                {/*Quick Facts */}
-                <Typography className="subSectionTitle" sx={{ py:2, fontSize: { xs: '1rem', md: '1.25rem' }, fontWeight: '500' }}>
-                    <span> QUICK FACTS</span>
-                </Typography>
-
-                <Box sx={{ display: "flex", justifyContent: "center"}}>
-                    {/* Responsive container for the quick-fact boxes (wraps on small screens) */}
-                    <Box sx={{
-                        display: "grid",
-                        gap: 3,
-                        // 1 column on xs, 2 columns on sm+, 4 columns on md+
-                        gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr 1fr" },
-                        width: "100%",
-                        alignItems: "stretch",
-                        justifyContent: "center",
-                    }}>
-                        <IconButton size="medium" sx={quickFactBox}>
-                            <WorkIcon fontSize="large" sx={{ color: bartBlue }}/>
-                            <Box sx={quickFactTextBox}>
-                                <span style={{ marginLeft: 2 }}>
-                                    <Typography sx={quickFactTitle}>
-                                        OCCUPATION
-                                    </Typography>
-                                </span>
-                                <span style={{ marginLeft: 2}}>
-                                    <Typography sx={quickFactText}>
-                                        {jobTitle} at {company}
-                                    </Typography>
-                                </span>
-                            </Box>
-                        </IconButton>
-                        <IconButton size="medium" sx={quickFactBox}>
-                            <SchoolIcon fontSize="large" sx={{ color: bartBlue }}/>
-                            <Box sx={quickFactTextBox}>
-                                <span style={{ marginLeft: 2 }}>
-                                    <Typography sx={quickFactTitle}>
-                                        EDUCATION
-                                    </Typography>
-                                </span>
-                                <span style={{ marginLeft: 2}}>
-                                    <Typography sx={quickFactText}>
-                                        B.S. Electrical Engineering &
-                                        Computer Science, UC Berkeley
-                                    </Typography>
-                                </span>
-                            </Box>
-                        </IconButton>
-                        <IconButton size="medium" sx={quickFactBox}>
-                            <LocationPinIcon fontSize="large" sx={{ color: bartBlue }}/>
-                            <Box sx={quickFactTextBox}>
-                                <span style={{ marginLeft: 2 }}>
-                                    <Typography sx={quickFactTitle}>
-                                        LOCATION
-                                    </Typography>
-                                </span>
-                                <span style={{ marginLeft: 2}}>
-                                    <Typography sx={quickFactText}>
-                                        {location}
-                                    </Typography>
-                                </span>
-                            </Box>
-                        </IconButton>
-                        <IconButton size="medium" sx={quickFactBox}>
-                            <RocketLaunchIcon fontSize="large" sx={{ color: bartBlue }}/>
-                            <Box sx={quickFactTextBox}>
-                                <span style={{ marginLeft: 2 }}>
-                                    <Typography sx={quickFactTitle}>
-                                        INTEREST
-                                    </Typography>
-                                </span>
-                                <span style={{ marginLeft: 2}}>
-                                    <Typography sx={quickFactText}>
-                                        Computer Vision
-                                    </Typography>
-                                </span>
-                            </Box>
-                        </IconButton>
-                    </Box> 
-                </Box>
-                
-                {/* LANGUAGES, FRAMEWORKS, & TOOLS */}
-                <Typography className="subSectionTitle" sx={{ py:2, fontSize: { xs: '1rem', md: '1.25rem' }, fontWeight: '500' }}>
-                    <span> LANGUAGES, FRAMEWORKS, & TOOLS</span>
-                </Typography>
-                
-                <Box sx={{py:2, display: "flex", justifyContent: "center"}}>
-                    {/* Responsive container for the quick-fact boxes (wraps on small screens) */}
-                    <Box sx={{
-                        display: "grid",
-                        gap: 3,
-                        // 1 column on xs, 2 columns on sm+, 4 columns on md+
-                        gridTemplateColumns: { xs: "1fr 1fr 1fr", sm: "1fr 1fr 1fr 1fr 1fr", md: "1fr 1fr 1fr 1fr 1fr 1fr 1fr" },
-                        width: "100%",
-                        alignItems: "stretch",
-                        justifyContent: "center",
-                    }}>
-                        {techStack.map((tech) => (
-                        <Box
-                            key={tech.name}
-                            sx={{ ...quickFactBox, border: tech.border }}
+                {/* Bio (full width) */}
+                <Box sx={card}>
+                    {bio.map((paragraph, i) => (
+                        <Typography
+                            key={i}
+                            sx={{ fontSize: "1rem", lineHeight: 1.7, color: "#1f2d33", mb: i < bio.length - 1 ? 2 : 0 }}
                         >
-                            <Box
-                            sx={logoDevStyle}
-                            dangerouslySetInnerHTML={{ __html: tech.icon.svg }}
-                            />
-
-                            <Typography sx={quickFactTitle}>
-                            {tech.name}
-                            </Typography>
-                        </Box>
-                        ))}
-                        <Box>
-                            <Typography className="subSectionTitle" sx={{fontSize: { xs: '.6rem', md: '.6rem' }, fontWeight: '500' }}>
-                                <span> Outline denotes proficiency: Gold: Advanced, Silver: Intermediate, Bronze: Beginner</span>
-                            </Typography>
-                        </Box>
-                    </Box>
+                            {paragraph}
+                        </Typography>
+                    ))}
                 </Box>
-                </Container>
-            </Box>
+
+                {/* Quick facts + Bay Area scene side by side (stacked on small screens) */}
+                <Box
+                    sx={{
+                        mt: 3,
+                        display: "grid",
+                        gap: 3,
+                        gridTemplateColumns: { xs: "1fr", md: "2fr 3fr" },
+                        alignItems: "stretch",
+                    }}
+                >
+                    <Box sx={{ ...card, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 2 }}>
+                        {facts.map((fact) => (
+                            <Box key={fact.label} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                                <Box
+                                    sx={{
+                                        flexShrink: 0,
+                                        width: 40,
+                                        height: 40,
+                                        borderRadius: "50%",
+                                        bgcolor: "#eef8fd",
+                                        color: bartBlue,
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                    }}
+                                >
+                                    {fact.icon}
+                                </Box>
+                                <Box>
+                                    <Typography sx={factLabel}>{fact.label}</Typography>
+                                    <Typography sx={{ fontSize: "0.9rem", color: "black" }}>{fact.value}</Typography>
+                                </Box>
+                            </Box>
+                        ))}
+                    </Box>
+
+                    {/* Day 7 AM – 6 PM visitor local time, night otherwise. Fills the row's height. */}
+                    <AboutScene fill />
+                </Box>
+
+                {/* Skills */}
+                <Typography className="subSectionTitle" sx={{ pt: 4, pb: 2, fontSize: { xs: '1rem', md: '1.25rem' }, fontWeight: '500' }}>
+                    SKILLS
+                </Typography>
+
+                <Box
+                    sx={{
+                        display: "grid",
+                        gap: 3,
+                        gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr" },
+                    }}
+                >
+                    {skillGroups.map((group) => (
+                        <Box key={group.title} sx={card}>
+                            <Typography sx={{ ...factLabel, mb: 1.5 }}>{group.title.toUpperCase()}</Typography>
+                            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                                {group.skills.map((skill) => (
+                                    <Box key={skill.name} sx={skillChip}>
+                                        {skill.svg ? (
+                                            <Box
+                                                component="span"
+                                                className="skillIcon"
+                                                aria-hidden
+                                                dangerouslySetInnerHTML={{ __html: skill.svg }}
+                                            />
+                                        ) : (
+                                            <Box component="span" className="skillIcon" aria-hidden>
+                                                {skill.icon}
+                                            </Box>
+                                        )}
+                                        {skill.name}
+                                    </Box>
+                                ))}
+                            </Box>
+                        </Box>
+                    ))}
+                </Box>
+            </Container>
+        </Box>
     );
 }
