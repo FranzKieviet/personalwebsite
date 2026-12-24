@@ -1,6 +1,7 @@
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArticleIcon from '@mui/icons-material/Article';
+import { RESUME_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 
 import { Container, Stack, IconButton, Box, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
@@ -127,13 +128,13 @@ export default function Hero() {
                     <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
                         {/* Stack to handle the layout between the buttons */}
                         <Stack direction="row" spacing={3}>
-                            <IconButton href="https://franzkieviet.com/resume" target="_blank" size="medium" sx={buttonHoverStyle}>
+                            <IconButton href={RESUME_URL} target="_blank" rel="noopener noreferrer" aria-label="Resume" title="Resume" size="medium" sx={buttonHoverStyle}>
                                 <ArticleIcon fontSize="large"/>
                             </IconButton>
-                            <IconButton href="https://github.com/franzkieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
+                            <IconButton href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" size="medium" sx={buttonHoverStyle}>
                                 <GitHubIcon fontSize="large"/>
                             </IconButton>
-                            <IconButton href="https://linkedin.com/in/franz-kieviet" target="_blank" size="medium" sx={buttonHoverStyle}>
+                            <IconButton href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" size="medium" sx={buttonHoverStyle}>
                                 <LinkedInIcon fontSize="large"/>
                             </IconButton>
                         </Stack>

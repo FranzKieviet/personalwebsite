@@ -2,6 +2,7 @@
 
 import { AppBar, Toolbar, Typography, Box, Button} from "@mui/material";
 import Image from "next/image";
+import { RESUME_URL } from "@/lib/links";
 
 const navButtonStyle = {
   color: "gray",
@@ -59,7 +60,13 @@ export default function Navbar() {
             <Button sx={navButtonStyle} component="a" href="/#projects">
               Projects
             </Button>
-            <Button sx={navButtonStyle} component="a" href="/#resume">
+            <Button
+              sx={navButtonStyle}
+              component="a"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Resume
             </Button>
 
